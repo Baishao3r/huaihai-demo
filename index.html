@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淮海购无忧 - 智慧生活服务平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 24px 20px;
+            color: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .welcome-text {
+            flex: 1;
+        }
+
+        .welcome-text h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .welcome-text p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .search-bar::before {
+            content: "🔍";
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .action-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .action-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .action-icon.purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .action-icon.blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .action-icon.orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .action-icon.green { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .action-icon.yellow { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .action-icon.cyan { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .action-icon.pink { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .action-icon.teal { background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); }
+
+        .action-label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .banner {
+            margin: 0 20px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: "🎉";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.3;
+        }
+
+        .banner h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 0 20px 20px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .section-title a {
+            font-size: 12px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .service-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .service-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .service-desc {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .special-offers {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin: 0 -20px;
+            padding: 0 20px 10px;
+        }
+
+        .special-offers::-webkit-scrollbar {
+            display: none;
+        }
+
+        .offer-card {
+            min-width: 280px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 16px;
+            padding: 16px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .offer-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
+
+        .offer-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .offer-desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px;
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-item:hover {
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                max-width: 100%;
+                border-radius: 0;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">🛒</div>
+                    <span>淮海购无忧</span>
+                </div>
+                <div class="location">
+                    <span>📍</span>
+                    <span>淮安市</span>
+                    <span>▼</span>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <div class="welcome-text">
+                    <h2>你好，欢迎回来</h2>
+                    <p>淮海购无忧 · 智慧生活</p>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                搜索商品、服务、商家...
+            </div>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="quick-actions">
+            <div class="action-item">
+                <div class="action-icon purple">🛍️</div>
+                <span class="action-label">精选商品</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon blue">🍔</div>
+                <span class="action-label">本地美食</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon orange">🚗</div>
+                <span class="action-label">用车服务</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon green">🏥</div>
+                <span class="action-label">健康医疗</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon yellow">🎫</div>
+                <span class="action-label">休闲娱乐</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon cyan">🏨</div>
+                <span class="action-label">酒店住宿</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon pink">📱</div>
+                <span class="action-label">手机充值</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon teal">⚡</div>
+                <span class="action-label">生活缴费</span>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner">
+            <h3>🎁 新用户专享</h3>
+            <p>注册即送 100 元新人礼包，首单立减 50 元</p>
+        </div>
+
+        <!-- 生活服务 -->
+        <div class="section">
+            <div class="section-title">
+                <h3>生活服务</h3>
+                <a href="#">查看全部 ></a>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon purple">⛽</div>
+                        <span class="service-title">加油优惠</span>
+                    </div>
+                    <p class="service-desc">全网比价 · 优惠券 · 加油返现</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon blue">🅿️</div>
+                        <span class="service-title">智慧停车</span>
+                    </div>
+                    <p class="service-desc">无感支付 · 车位查询 · 停车记录</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon green">🔋</div>
+                        <span class="service-title">充电桩</span>
+                    </div>
+                    <p class="service-desc">充电地图 · 价格对比 · 一键导航</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon orange">🚕</div>
+                        <span class="service-title">网约车</span>
+                    </div>
+                    <p class="service-desc">价格预估 · 订单管理 · 司机定位</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 本地商家 -->
+        <div class="section">
+            <div class="section-title">
+                <h3>本地优选</h3>
+                <a href="#">更多 ></a>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon yellow">🍜</div>
+                        <span class="service-title">餐饮美食</span>
+                    </div>
+                    <p class="service-desc">热门餐厅 · 优惠券 · 外卖配送</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon pink">💆</div>
+                        <span class="service-title">休闲娱乐</span>
+                    </div>
+                    <p class="service-desc">KTV · 电影票 · 足疗按摩</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 专属活动 -->
+        <div class="section">
+            <div class="section-title">
+                <h3>专属活动</h3>
+            </div>
+            <div class="special-offers">
+                <div class="offer-card">
+                    <div class="offer-tag">限时特惠</div>
+                    <div class="offer-title">加油满200减30</div>
+                    <p class="offer-desc">淮安地区指定加油站可用</p>
+                </div>
+                <div class="offer-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="offer-tag">新人专享</div>
+                    <div class="offer-title">洗车套餐9.9元</div>
+                    <p class="service-desc">包含清洗+打蜡服务</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">首页</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-label">商城</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">消息</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互效果
+        document.querySelectorAll('.service-card, .action-item, .nav-item, .offer-card').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+
+        // 底部导航切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
